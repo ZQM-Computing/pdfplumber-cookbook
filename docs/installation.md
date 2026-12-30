@@ -1,27 +1,48 @@
 # Installation and runtime prerequisites
 
-## Version and dependency boundary
+## Supported Python environment
 
-The README records pdfplumber 0.11.10, Python 3.12.10, and a historical “PyMuPDF 2.0” fleet dependency; pandas was inherited from a separate Streamlit environment. These are not a reproducible project dependency declaration. Do not rely on another application's environment or assume the PyMuPDF version label is a valid package release.
+- Python 3.12 (the README's historical reference was Python 3.12.10).
+- pdfplumber 0.11.10.
+- PyMuPDF 2.0 for generating synthetic PDF fixtures.
+- pandas for DataFrame conversion in table/report examples.
 
-## Isolated environment
-
-Use Python 3.12 and install direct dependencies in a dedicated virtual environment. The repository currently has no pinned requirements file; resolve and record exact compatible versions of pdfplumber, pandas, and PyMuPDF from their official installation documentation before treating the environment as reproducible.
+The direct dependencies are declared in `requirements.txt`. pdfplumber and PyMuPDF are pinned; pandas is currently unpinned, so a fully reproducible lockfile remains outstanding.
 
 Linux/macOS:
+
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -c "import pdfplumber, pymupdf, pandas; print(pdfplumber.__version__, pymupdf.__version__, pandas.__version__)"
+python examples/01-text-extract/run.py
+python examples/02-tables/run.py
+python examples/03-crop-filter/run.py
+python examples/04-report-pipeline/run.py
 ```
 
 Windows PowerShell:
+
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -c "import pdfplumber, pymupdf, pandas; print(pdfplumber.__version__, pymupdf.__version__, pandas.__version__)"
+python examples/01-text-extract/run.py
+python examples/02-tables/run.py
+python examples/03-crop-filter/run.py
+python examples/04-report-pipeline/run.py
 ```
 
-Use the official [pdfplumber documentation](https://github.com/jsvine/pdfplumber) for package installation and supported Python versions. Add explicit dependency pins/lockfile before running the design-only patterns. PyMuPDF is only needed if the examples use it to generate PDFs; pandas is needed for DataFrame conversion, not for basic text extraction.
+Use a disposable working directory and review generated PDF artifacts before cleanup. The four examples remain design-only; this audit did not execute them.
 
-**Status: isolated environment instructions documented; dependency pins and all four examples remain unverified.**
+## Licensing
+
+PyMuPDF/MuPDF is dual-licensed under AGPL-3.0 or a commercial license. Review the upstream license and select the appropriate license path before redistribution or embedding in a proprietary product. The repository's MIT license does not replace dependency license obligations. pdfplumber and pandas retain their own licenses.
+
+Official references: [pdfplumber project](https://github.com/jsvine/pdfplumber), [PyMuPDF installation](https://pymupdf.readthedocs.io/en/latest/installation.html), [PyMuPDF 2.0 release](https://github.com/pymupdf/PyMuPDF/releases), and [PyPI package](https://pypi.org/project/pymupdf/2.0/).
+
+**Status: direct dependency files and install commands documented; pandas is not yet locked and no clean install/example execution was performed in this audit.**
