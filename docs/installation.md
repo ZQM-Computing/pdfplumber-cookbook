@@ -5,9 +5,9 @@
 - Python 3.12 (the README's historical reference was Python 3.12.10).
 - pdfplumber 0.11.10.
 - PyMuPDF 2.0 for generating synthetic PDF fixtures. PyMuPDF 2.0 is an official upstream release (2026-10-19), and `pymupdf==2.0` is the intended valid package pin.
-- pandas for DataFrame conversion in table/report examples.
+- pandas 3.1.2 for DataFrame conversion in table/report examples.
 
-The direct dependencies are declared in `requirements.txt`. pdfplumber and PyMuPDF are pinned; pandas is a direct but currently unpinned dependency, so a fully reproducible lockfile remains outstanding. Upstream pdfplumber 0.11.10 runtime dependencies include pdfminer.six, Pillow, and pypdfium2; these are resolved transitively by the pinned pdfplumber release. pandas is needed by this cookbook's DataFrame examples, not by pdfplumber's core runtime.
+The direct dependencies are declared in `requirements.txt`. pdfplumber and PyMuPDF are pinned; pandas is a direct pinned dependency (`pandas==3.1.2`), selected from the latest upstream pandas release on 2026-12-29; upstream metadata supports Python >=3.11. This is not a complete lockfile: transitive dependencies and wheel resolution still need clean-environment validation. Upstream pdfplumber 0.11.10 declares `pdfminer.six==20260107`, `Pillow>=12.2.0`, and `pypdfium2>=5.9.0`; these are resolved transitively by the pinned pdfplumber release. pandas is needed by this cookbook's DataFrame examples, not by pdfplumber's core runtime. The newer upstream pdfplumber 0.11.11 release (2026-11-20) raises the Pillow and pypdfium2 minimums; the cookbook deliberately retains 0.11.10 until the newer dependency set and examples are validated.
 
 Linux/macOS:
 
