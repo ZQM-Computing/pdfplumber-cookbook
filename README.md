@@ -37,7 +37,7 @@ Fleet paths and versions below are a historical snapshot from the Oct 2026 creat
 
 - pdfplumber 0.11.10 in Node-1's wave11-venv (`C:\geo-tools\wave11-venv`, Python 3.12.10) — invoke the venv Python by full path, never bare `python` (hermes venv).
 - Fixtures are generated at runtime with official PyMuPDF 2.0 (`pymupdf==2.0`), pinned in `requirements.txt`.
-- pandas is a direct dependency for DataFrame conversion and is declared in `requirements.txt`; it is not inherited from the Streamlit environment. Its current unpinned requirement means a full dependency lock is still outstanding.
+- pandas 3.1.2 is pinned as a direct dependency for DataFrame conversion in `requirements.txt`; it is not inherited from the Streamlit environment. Transitive dependency locking and clean-install validation remain outstanding.
 
 ## Patterns
 
