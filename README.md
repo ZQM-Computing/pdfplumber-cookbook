@@ -27,6 +27,10 @@ A **pdfplumber cookbook** — table and text extraction from PDFs. Installed in 
 
 Developers who pull tables and text out of PDFs into DataFrames.
 
+## Installation
+
+See [docs/installation.md](docs/installation.md) for software setup, platform prerequisites, and verification boundaries.
+
 ## Prerequisites
 
 Fleet paths and versions below are a historical snapshot from the Oct 2026 creation wave; verify against the current fleet before use.
